@@ -257,7 +257,7 @@ class ImportController extends Controller
         $lines = $this->csvToCollection(storage_path('app/' . $request->get('file_path')));
 
         $accounts = [];
-        $now = \Carbon\Carbon::now();
+        $now = Carbon::now();
 
         $admins = $phones = $passwords = $externals = [];
 

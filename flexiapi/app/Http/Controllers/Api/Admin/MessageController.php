@@ -24,6 +24,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Log;
+use React\EventLoop\Loop;
+use React\Socket\Connection;
+use React\Socket\UnixConnector;
 
 class MessageController extends Controller
 {
@@ -36,11 +39,11 @@ class MessageController extends Controller
 
         $returnedLines = [];
 
-        $loop = \React\EventLoop\Loop::get();
-        $connector = new \React\Socket\UnixConnector($loop);
+        $loop = Loop::get();
+        $connector = new UnixConnector($loop);
 
         $connector->connect('unix://' . config('app.linphone_daemon_unix_pipe'))
-            ->then(function (\React\Socket\Connection $connection) use ($request, &$returnedLines) {
+            ->then(function (Connection $connection) use ($request, &$returnedLines) {
                 $connection->on('data', function ($message) use ($connection, &$returnedLines) {
                     foreach (preg_split("/\r\n|\n|\r/", $message) as $line) {
                         if (!empty($line) && false !== ($matches = explode(':', $line, 2))) {

@@ -346,7 +346,7 @@ Licenses Used: Apache-2.0
    limitations under the License.
 
 
-### composer/ca-bundle (Version 1.6.1 | 0c64479)
+### composer/ca-bundle (Version 1.6.2 | 5bb2520)
 Lets you find a path to the system CA bundle, and includes a fallback to the Mozilla CA bundle.
 Homepage: Not configured.
 Licenses Used: MIT
@@ -424,7 +424,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### doctrine/dbal (Version 4.5.1 | b281545)
+### doctrine/dbal (Version 4.6.0 | 1b56fbf)
 Powerful PHP database abstraction layer (DBAL) with many features for database schema introspection and management.
 Homepage: https://www.doctrine-project.org/projects/dbal.html
 Licenses Used: MIT
@@ -549,7 +549,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### egulias/email-validator (Version 4.0.4 | d42c873)
+### egulias/email-validator (Version 4.0.5 | 9bef884)
 A library for validating emails against several RFCs
 Homepage: https://github.com/egulias/EmailValidator
 Licenses Used: MIT
@@ -678,7 +678,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### firebase/php-jwt (Version v7.2.1 | 0501f57)
+### firebase/php-jwt (Version v7.3.1 | 3fa0862)
 A simple library to encode and decode JSON Web Tokens (JWT) in PHP. Should conform to the current spec.
 Homepage: https://github.com/googleapis/php-jwt
 Licenses Used: BSD-3-Clause
@@ -740,7 +740,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### giggsey/libphonenumber-for-php-lite (Version 9.0.43 | e3c20f1)
+### giggsey/libphonenumber-for-php-lite (Version 9.0.45 | 093bd3a)
 A lite version of giggsey/libphonenumber-for-php, which is a PHP Port of Google's libphonenumber
 Homepage: https://github.com/giggsey/libphonenumber-for-php-lite
 Licenses Used: Apache-2.0
@@ -950,7 +950,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### guzzlehttp/guzzle (Version 7.16.1 | 81755d9)
+### guzzlehttp/guzzle (Version 7.19.0 | 03a172f)
 Guzzle is a PHP HTTP client library
 Homepage: Not configured.
 Licenses Used: MIT
@@ -983,7 +983,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### guzzlehttp/promises (Version 2.6.0 | 3d88c82)
+### guzzlehttp/promises (Version 2.6.2 | 72e93ed)
 Guzzle promises library
 Homepage: Not configured.
 Licenses Used: MIT
@@ -1013,7 +1013,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### guzzlehttp/psr7 (Version 2.13.2 | adee536)
+### guzzlehttp/psr7 (Version 2.13.8 | 18359f9)
 PSR-7 message implementation that also provides common utility methods
 Homepage: Not configured.
 Licenses Used: MIT
@@ -1088,7 +1088,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-### jaybizzle/crawler-detect (Version v1.4.2 | d4b03a9)
+### jaybizzle/crawler-detect (Version v1.4.3 | 1a667c3)
 CrawlerDetect is a PHP class for detecting bots/crawlers/spiders via the user agent
 Homepage: https://github.com/JayBizzle/Crawler-Detect/
 Licenses Used: MIT
@@ -1116,7 +1116,7 @@ SOFTWARE.
 
 
 
-### laravel/framework (Version v12.72.0 | b089d30)
+### laravel/framework (Version v12.77.0 | 13b9433)
 The Laravel Framework.
 Homepage: https://laravel.com
 Licenses Used: MIT
@@ -1143,7 +1143,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### laravel/prompts (Version v0.3.27 | abdfc75)
+### laravel/prompts (Version v0.3.29 | 2620e1a)
 Add beautiful and user-friendly forms to your command-line applications.
 Homepage: Not configured.
 Licenses Used: MIT
@@ -1224,7 +1224,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### laravel/tinker (Version v3.1.0 | 5fab251)
+### laravel/tinker (Version v3.2.0 | 0630f3d)
 Powerful REPL for the Laravel framework.
 Homepage: Not configured.
 Licenses Used: MIT
@@ -1278,7 +1278,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-### lcobucci/jwt (Version 5.6.1 | 4827600)
+### lcobucci/jwt (Version 5.6.2 | 5e82acf)
 A simple library to work with JSON Web Token and JSON Web Signature
 Homepage: Not configured.
 Licenses Used: BSD-3-Clause
@@ -1311,7 +1311,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### league/commonmark (Version 2.10.7 | 8eb53e9)
+### league/commonmark (Version 2.10.13 | 3c3d4c5)
 Highly-extensible PHP Markdown parser which fully supports the CommonMark spec and GitHub-Flavored Markdown (GFM)
 Homepage: https://commonmark.thephpleague.com
 Licenses Used: BSD-3-Clause
@@ -1535,7 +1535,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-### league/uri (Version 7.10.0 | be89e23)
+### league/uri (Version 7.10.1 | c376d3a)
 URI manipulation library
 Homepage: https://uri.thephpleague.com
 Licenses Used: MIT
@@ -1561,7 +1561,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-### league/uri-interfaces (Version 7.10.0 | ea66240)
+### league/uri-interfaces (Version 7.10.1 | fc6586f)
 Common tools for parsing and resolving RFC3987/RFC3986 URI
 Homepage: https://uri.thephpleague.com
 Licenses Used: MIT
@@ -1785,7 +1785,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-### monolog/monolog (Version 3.12.1 | d7059e4)
+### monolog/monolog (Version 3.14.0 | e371dd2)
 Sends your logs to files, sockets, inboxes, databases and various web services
 Homepage: https://github.com/Seldaek/monolog
 Licenses Used: MIT
@@ -1869,7 +1869,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### nesbot/carbon (Version 3.15.1 | ce0e563)
+### nesbot/carbon (Version 3.15.2 | 43b1607)
 An API extension for DateTime that supports 281 different languages.
 Homepage: https://carbonphp.github.io/carbon/
 Licenses Used: MIT
@@ -2026,7 +2026,7 @@ you URLs with full text:
 - [GPL version 3](http://www.gnu.org/licenses/gpl-3.0.html)
 
 
-### nikic/php-parser (Version v5.9.0 | 9e33da9)
+### nikic/php-parser (Version v5.10.0 | 95d3450)
 A PHP parser written in PHP
 Homepage: Not configured.
 Licenses Used: BSD-3-Clause
@@ -2120,7 +2120,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-### paragonie/constant_time_encoding (Version v3.1.4 | 5efef6e)
+### paragonie/constant_time_encoding (Version v3.1.5 | ceed38b)
 Constant-time Implementations of RFC 4648 Encoding (Base-64, Base-32, Base-16)
 Homepage: Not configured.
 Licenses Used: MIT
@@ -2507,7 +2507,7 @@ Licenses Used: Apache-2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 
-### phpseclib/phpseclib (Version 3.0.58 | 91f3a64)
+### phpseclib/phpseclib (Version 3.0.59 | 527959f)
 PHP Secure Communications Library - Pure-PHP implementations of RSA, AES, SSH2, SFTP, X.509 etc.
 Homepage: http://phpseclib.sourceforge.net
 Licenses Used: MIT
@@ -2707,7 +2707,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### phpunit/phpunit (Version 11.5.57 | 36b75bf)
+### phpunit/phpunit (Version 11.5.58 | c14b314)
 The PHP Unit Testing framework.
 Homepage: https://phpunit.de/
 Licenses Used: BSD-3-Clause
@@ -2742,7 +2742,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### propaganistas/laravel-phone (Version 6.1.0 | 7433d79)
+### propaganistas/laravel-phone (Version 6.1.1 | d2a160d)
 Adds phone number functionality to Laravel based on Google's libphonenumber API.
 Homepage: Not configured.
 Licenses Used: MIT
@@ -3080,11 +3080,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### ramsey/uuid (Version 4.9.4 | 75d73f4)
+### ramsey/uuid (Version 4.10.0 | f9aa3ef)
 A PHP library for generating and working with universally unique identifiers (UUIDs).
 Homepage: Not configured.
 Licenses Used: MIT
-Copyright (c) 2012-2025 Ben Ramsey <ben@benramsey.com>
+Copyright © 2012-2026 Ben Ramsey <ben@benramsey.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -3976,12 +3976,6 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### socialiteproviders/keycloak (Version 5.3.0 | 87d13f8)
-Keycloak OAuth2 Provider for Laravel Socialite
-Homepage: Not configured.
-Licenses Used: MIT
-Full license text not found in dependency source.
-
 ### socialiteproviders/manager (Version 4.9.2 | 35372dc)
 Easily add new or override built-in providers in Laravel Socialite.
 Homepage: https://socialiteproviders.com
@@ -4009,6 +4003,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
+
+### socialiteproviders/openidconnect (Version 1.3.0 | 690d1fd)
+Generic OpenID Connect Provider for Laravel Socialite
+Homepage: Not configured.
+Licenses Used: MIT
+Full license text not found in dependency source.
 
 ### staabm/side-effects-detector (Version 1.0.5 | d833421)
 A static analysis tool to detect side effects in PHP code
@@ -4062,7 +4062,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/console (Version v7.4.23 | 81957c2)
+### symfony/console (Version v7.4.27 | a5f7269)
 Eases the creation of beautiful and testable command line interfaces
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4087,7 +4087,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/css-selector (Version v7.4.22 | 4cdbb4a)
+### symfony/css-selector (Version v7.4.26 | f96c0c3)
 Converts CSS selectors to XPath expressions
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4137,7 +4137,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/error-handler (Version v7.4.22 | 545852c)
+### symfony/error-handler (Version v7.4.27 | 8f4b1a6)
 Provides tools to manage errors and ease debugging PHP code
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4212,7 +4212,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/finder (Version v7.4.23 | c723f99)
+### symfony/finder (Version v7.4.27 | 96a6702)
 Finds files and directories via an intuitive fluent interface
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4237,7 +4237,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/http-foundation (Version v7.4.23 | 7fb73cf)
+### symfony/http-foundation (Version v7.4.27 | fd087d4)
 Defines an object-oriented layer for the HTTP specification
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4262,7 +4262,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/http-kernel (Version v7.4.23 | 94c57f4)
+### symfony/http-kernel (Version v7.4.27 | 1e54aa0)
 Provides a structured process for converting a Request into a Response
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4287,7 +4287,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/mailer (Version v7.4.22 | 1aa1e2e)
+### symfony/mailer (Version v7.4.27 | e3d9a05)
 Helps sending emails
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4312,7 +4312,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/mime (Version v7.4.22 | 94a4c01)
+### symfony/mime (Version v7.4.27 | 002f430)
 Allows manipulating MIME messages
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4362,7 +4362,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/polyfill-intl-grapheme (Version v1.43.3 | 5a8f33c)
+### symfony/polyfill-intl-grapheme (Version v1.44.1 | 68f4e4e)
 Symfony polyfill for intl's grapheme_* functions
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4437,7 +4437,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/polyfill-mbstring (Version v1.43.3 | 122889e)
+### symfony/polyfill-mbstring (Version v1.44.1 | 405fab3)
 Symfony polyfill for the Mbstring extension
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4487,7 +4487,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/polyfill-php83 (Version v1.43.0 | 80ccff9)
+### symfony/polyfill-php83 (Version v1.44.1 | 8d93f65)
 Symfony polyfill backporting some PHP 8.3+ features to lower PHP versions
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4537,7 +4537,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/polyfill-php85 (Version v1.43.0 | 86a42cb)
+### symfony/polyfill-php85 (Version v1.44.0 | 94c794c)
 Symfony polyfill backporting some PHP 8.5+ features to lower PHP versions
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4612,7 +4612,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/process (Version v7.4.22 | a5a6912)
+### symfony/process (Version v7.4.27 | 78d3d82)
 Executes commands in sub-processes
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4637,7 +4637,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/routing (Version v7.4.23 | 0000ade)
+### symfony/routing (Version v7.4.27 | 5ee3c58)
 Maps an HTTP request to a set of configuration variables
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4687,7 +4687,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/string (Version v7.4.22 | 8dff7da)
+### symfony/string (Version v7.4.27 | d39baf1)
 Provides an object-oriented API to strings and deals with bytes, UTF-8 code points and grapheme clusters in a unified way
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4712,7 +4712,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/translation (Version v7.4.23 | 00dc42a)
+### symfony/translation (Version v7.4.27 | eb1d8e1)
 Provides tools to internationalize your application
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4762,7 +4762,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/uid (Version v7.4.21 | 3e706a2)
+### symfony/uid (Version v7.4.26 | 92cb6f0)
 Provides an object-oriented API to generate and represent UIDs
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4787,7 +4787,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### symfony/var-dumper (Version v7.4.22 | 6e6ff33)
+### symfony/var-dumper (Version v7.4.26 | 0020282)
 Provides mechanisms for walking through any arbitrary PHP variable
 Homepage: https://symfony.com
 Licenses Used: MIT
@@ -4893,7 +4893,7 @@ spyc-0.5, for loading the YAML, is licensed under the MIT license.
 The initial list of generic feature phones & smartphones came from Mobile Web OSP under the MIT license
 The initial list of spiders was taken from Yiibu's profile project under the MIT license.
 
-### vlucas/phpdotenv (Version v5.8.0 | 9614910)
+### vlucas/phpdotenv (Version v5.8.1 | ba37876)
 Loads environment variables from `.env` to `$_ENV` and `$_SERVER` automagically, and optionally to `getenv()`.
 Homepage: Not configured.
 Licenses Used: BSD-3-Clause

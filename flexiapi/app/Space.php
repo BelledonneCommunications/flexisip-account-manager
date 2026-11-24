@@ -185,7 +185,7 @@ class Space extends Model
     {
         if ($this->oidcAuthenticationConfiguration) {
             return
-                'authz_server="' . $this->oidcAuthenticationConfiguration->server_url . 'realms/' . $this->oidcAuthenticationConfiguration->realm . '"' .
+                'authz_server="' . $this->oidcAuthenticationConfiguration->authorization_server . '"' .
                 ',realm="' . $this->oidcAuthenticationConfiguration->realm . '"';
         }
 
@@ -243,12 +243,11 @@ class Space extends Model
     public function injectOIDCConfiguration()
     {
         if ($this->oidcAuthenticationConfiguration) {
-            Config::set('services.keycloak', [
+            Config::set('services.openidconnect', [
                 'client_id' => $this->oidcAuthenticationConfiguration->client_id,
                 'client_secret' => $this->oidcAuthenticationConfiguration->client_secret,
                 'redirect' => route('account.login.oidc.redirect'),
-                'base_url' => $this->oidcAuthenticationConfiguration->server_url,
-                'realms' => $this->oidcAuthenticationConfiguration->realm
+                'base_url' => $this->oidcAuthenticationConfiguration->authorization_server,
             ]);
         }
     }
