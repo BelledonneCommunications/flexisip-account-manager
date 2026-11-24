@@ -27,6 +27,7 @@ use App\StatisticsCallDevice;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rules\Enum;
+use App\Enums\InviteTerminatedState;
 
 class StatisticsCallController extends Controller
 {
@@ -78,7 +79,7 @@ class StatisticsCallController extends Controller
         $request->validate([
             'rang_at' => 'iso_date',
             'invite_terminated.at' => 'required_with:invite_terminated.state,iso_date',
-            'invite_terminated.state' => ['required_with:invite_terminated.at', new Enum(\App\Enums\InviteTerminatedState::class)],
+            'invite_terminated.state' => ['required_with:invite_terminated.at', new Enum(InviteTerminatedState::class)],
         ]);
 
         $data = [

@@ -20,6 +20,7 @@
         "app/Providers"
     ],
     "rules": {
+        "array_syntax": true,
         "php_unit_method_casing": {
             "case": "camel_case"
         },
@@ -33,6 +34,9 @@
         },
         "class_definition": {
             "space_before_parenthesis": false
+        },
+        "fully_qualified_strict_types": {
+            "import_symbols": true
         }
     }
 }

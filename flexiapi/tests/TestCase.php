@@ -56,7 +56,7 @@ abstract class TestCase extends BaseTestCase
 
     protected function generateKeyPair()
     {
-        $keys = openssl_pkey_new(array("private_key_bits" => 4096, "private_key_type" => OPENSSL_KEYTYPE_RSA));
+        $keys = openssl_pkey_new(["private_key_bits" => 4096, "private_key_type" => OPENSSL_KEYTYPE_RSA]);
         $this->serverPublicKeyPem = openssl_pkey_get_details($keys)['key'];
         openssl_pkey_export($keys, $this->serverPrivateKeyPem);
     }

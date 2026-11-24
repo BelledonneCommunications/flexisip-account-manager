@@ -60,6 +60,7 @@ use App\Http\Controllers\Api\PingController;
 use App\Http\Controllers\Api\StatisticsMessageController;
 use App\Http\Middleware\IsSpaceDigest;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use App\Http\Controllers\Api\Account\StatisticsCallController;
 
 Route::get('/', [ApiController::class, 'documentation'])->name('api');
 
@@ -111,7 +112,7 @@ Route::group(['middleware' => ['auth.jwt', 'auth.digest', 'auth.key', 'auth.chec
         Route::apiResource('voicemails', VoicemailController::class, ['only' => ['index', 'show', 'store', 'destroy']]);
         Route::apiResource('call_forwardings', CallForwardingController::class);
 
-        Route::prefix('statistics/calls')->controller(\App\Http\Controllers\Api\Account\StatisticsCallController::class)->group(function () {
+        Route::prefix('statistics/calls')->controller(StatisticsCallController::class)->group(function () {
             Route::get('/', 'index');
         });
     });

@@ -19,12 +19,18 @@
     <form id="delete" method="POST" action="{{ route('admin.spaces.oidc.destroy', $space->domain) }}" accept-charset="UTF-8">
         @csrf
         @method('delete')
-        <h2><i class="ph ph-warning"></i> {{__('Warning: Irreversible Action')}}</h2>
-        <div class="large">
-            <p>{{ __('You are about to delete your OIDC configuration. Proceeding with this action will result in the following issues:') }}</p>
+
+        <div class="card danger large">
             <ul>
-                <li>{{ __('Immediate Disconnection: All users currently logged into applications via OIDC will be disconnected.') }}</li>
-                <li>{{ __('Password Reset Required: You will need to reset passwords for all automatically created users, as well as any users who do not know their local credentials.') }}</li>
+                <li>
+                    <span class="icon">
+                        <i class="ph ph-warning"></i>
+                    </span>
+                    <div class="content">
+                        <p>{{__('Irreversible Action')}}</p>
+                        <p>{{ __('You are about to delete your OIDC configuration. Proceeding with this action will result in the following issues:') }} {{ __('All users currently logged into applications via OIDC will be disconnected.') }}</p>
+                    </div>
+                </li>
             </ul>
         </div>
     </form>

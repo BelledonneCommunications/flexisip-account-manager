@@ -24,6 +24,7 @@ use App\Account;
 use App\Space;
 use App\SpaceDigestAuthenticationConfiguration;
 use App\SpaceOIDCAuthenticationConfiguration;
+use App\SpaceOIDCAuthenticationConfigurationKey;
 use Tests\TestCase;
 
 class ApiSpaceAuthenticationConfigurationTest extends TestCase
@@ -39,16 +40,17 @@ class ApiSpaceAuthenticationConfigurationTest extends TestCase
     {
         $this->generateKeyPair();
         $space = Space::factory()->create();
-        $oidcConfiguration = SpaceOIDCAuthenticationConfiguration::factory()->withSpaceId($space->id)->create([
-            'public_key' => $this->serverPublicKeyPem,
-        ]);
+        $oidcConfiguration = SpaceOIDCAuthenticationConfiguration::factory()
+            ->withSpaceId($space->id)
+            ->has(SpaceOIDCAuthenticationConfigurationKey::factory(['public_key' => $this->serverPublicKeyPem]), 'keys')
+            ->create();
 
         $admin = Account::factory()->superAdmin()->create();
         $admin->generateUserApiKey();
 
         $this->keyAuthenticated($admin)
             ->get($this->spaceRoute . '/' . $space->domain)
-            ->assertJsonFragment(['server_url' => $oidcConfiguration->server_url]);
+            ->assertJsonFragment(['authorization_server' => $oidcConfiguration->authorization_server]);
     }
 
     public function testDigestConfiguration()

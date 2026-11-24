@@ -2,8 +2,8 @@
 
 namespace App;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
 use CoderCat\JWKToPEM\JWKConverter;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,39 +12,66 @@ class SpaceOIDCAuthenticationConfiguration extends Model
 {
     use HasFactory;
 
-    public ?string $refreshSsoError = null;
+    public ?string $refreshKeysErrors = null;
 
     protected $table = 'space_oidc_authentication_configurations';
-    protected $hidden = ['space_id', 'client_secret', 'id', 'created_at', 'updated_at'];
-    protected $fillable = ['server_url', 'realm', 'sip_identifier', 'client_id', 'client_secret', 'role_provisioning'];
-    protected $casts = [
-        'auto_provisioning' => 'boolean',
-    ];
+    protected $hidden = ['space_id', 'client_id', 'client_secret', 'id', 'created_at', 'updated_at'];
+    protected $fillable = ['authorization_server', 'audience', 'sip_id_claim', 'client_id', 'client_secret'];
+    protected $appends = ['realm'];
 
     public function space()
     {
         return $this->belongsTo(Space::class);
     }
 
-    public function refreshOIDCCertificate(): bool
+    public function keys()
     {
-        if ($this->server_url) {
+        return $this->hasMany(SpaceOIDCAuthenticationConfigurationKey::class, 'oidc_id', 'id');
+    }
+
+    public function getRealmAttribute(): string
+    {
+        return space()->domain;
+    }
+
+    public function fetchKeys(): Collection
+    {
+        $resolvedKeys = collect();
+
+        if ($this->authorization_server) {
             try {
-                $response = Http::get($this->server_url . 'realms/' . $this->realm . '/protocol/openid-connect/certs');
+                $response = Http::get($this->authorization_server . '/.well-known/openid-configuration');
+
+                if (!$response->ok() || !$response->json('jwks_uri')) {
+                    return $resolvedKeys;
+                }
+
+                $response = Http::get($response->json('jwks_uri'));
                 $jwkConverter = new JWKConverter;
 
-                if ($response->status() == '200' && $publicKey = $response->json('keys')[0]) {
-                    $this->public_key = $jwkConverter->toPEM($publicKey);
-                    $this->attributes['updated_at'] = Carbon::now();
+                if (!$response->ok() && !$response->json('keys')) {
+                    return $resolvedKeys;
+                }
 
-                    return true;
+                $signingKeys = collect($response->json('keys'))->where('use', 'sig');
+
+                foreach ($signingKeys as $jwk) {
+                    $key = new SpaceOIDCAuthenticationConfigurationKey;
+                    $key->kid = (string) $jwk['kid'];
+                    $key->public_key = $jwkConverter->toPEM($jwk);
+
+                    $resolvedKeys->push($key);
+                }
+
+                if ($signingKeys->isNotEmpty()) {
+                    $this->attributes['updated_at'] = now();
                 }
             } catch (\Throwable $th) {
-                $this->refreshSsoError = $th->getMessage();
+                $this->refreshKeysErrors = $th->getMessage();
                 // Something bad happened during the query
             }
         }
 
-        return false;
+        return $resolvedKeys;
     }
 }
