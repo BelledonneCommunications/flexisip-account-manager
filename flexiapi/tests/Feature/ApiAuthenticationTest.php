@@ -199,4 +199,78 @@ class ApiAuthenticationTest extends TestCase
 
         $response->assertStatus(401);
     }
+
+    public function testAuthenticationWrongUri()
+    {
+        $password = Password::factory()->create();
+        $response = $this->generateFirstResponse($password);
+
+        $response = $this->withHeaders([
+            'From' => 'sip:' . $password->account->identifier,
+            'Authorization' => $this->generateDigest($password, $response, uri: '/api/accounts/me/devices'),
+        ])->json($this->method, $this->route);
+
+        $response->assertJsonValidationErrors('uri');
+    }
+
+    public function testAuthenticationUnderPrefix()
+    {
+        $url = $this->serveUnderPrefix('/flexiapi');
+
+        $password = Password::factory()->create();
+        $response = $this->generateFirstResponse($password, route: $url);
+        $response->assertStatus(401);
+
+        $response = $this->withHeaders([
+            'From' => 'sip:' . $password->account->identifier,
+            'Authorization' => $this->generateDigest($password, $response, uri: '/flexiapi' . $this->route),
+        ])->json($this->method, $url);
+
+        $response->assertOk();
+    }
+
+    public function testAuthenticationUnderPrefixWrongUri()
+    {
+        $url = $this->serveUnderPrefix('/flexiapi');
+
+        $password = Password::factory()->create();
+        $response = $this->generateFirstResponse($password, route: $url);
+
+        $response = $this->withHeaders([
+            'From' => 'sip:' . $password->account->identifier,
+            'Authorization' => $this->generateDigest($password, $response, uri: '/flexiapi/api/accounts/me/devices'),
+        ])->json($this->method, $url);
+
+        $response->assertJsonValidationErrors('uri');
+    }
+
+    /**
+     * Simulate FlexiAPI served under a path prefix (e.g. an Apache Alias /flexiapi)
+     * and return the absolute URL of $this->route under that prefix. The URL is
+     * built once, up front: after a first prefixed request the URL generator
+     * root would include the prefix and relative routes would get it twice.
+     */
+    private function serveUnderPrefix(string $prefix): string
+    {
+        $this->withServerVariables([
+            'SCRIPT_NAME' => $prefix . '/index.php',
+            'SCRIPT_FILENAME' => base_path('public/index.php'),
+        ]);
+
+        return url($prefix . $this->route);
+    }
+
+    public function testAuthenticationWithQueryString()
+    {
+        $password = Password::factory()->create();
+        $route = $this->route . '?foo=bar';
+        $response = $this->generateFirstResponse($password, route: $route);
+
+        $response = $this->withHeaders([
+            'From' => 'sip:' . $password->account->identifier,
+            'Authorization' => $this->generateDigest($password, $response, uri: $route),
+        ])->json($this->method, $route);
+
+        $response->assertOk();
+    }
 }
