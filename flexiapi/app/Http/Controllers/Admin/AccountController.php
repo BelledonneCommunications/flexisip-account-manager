@@ -100,8 +100,8 @@ class AccountController extends Controller
         return view('admin.account.create_edit', [
             'account' => $account,
             'domains' => $request->user()?->superAdmin
-                ? Space::notFull()->input()
-                : Space::where('domain', $request->user()->domain)->input(),
+                ? Space::notFull()->get()
+                : Space::where('domain', $request->user()->domain)->get(),
             'protocols' => [null => 'None'] + Account::$dtmfProtocols
         ]);
     }
@@ -124,7 +124,7 @@ class AccountController extends Controller
             'protocols' => [null => __('Empty')] + Account::$dtmfProtocols,
             'domains' => $request->user()?->superAdmin
                 ? Space::all()
-                : Space::where('domain', $account->domain)->input(),
+                : Space::where('domain', $account->domain)->get(),
         ]);
     }
 
