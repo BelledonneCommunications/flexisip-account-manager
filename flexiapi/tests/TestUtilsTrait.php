@@ -55,15 +55,16 @@ trait TestUtilsTrait
         ]);
     }
 
-    protected function generateDigest(Password $password, $response, $hash = 'md5', $nc = '00000001')
+    protected function generateDigest(Password $password, $response, $hash = 'md5', $nc = '00000001', ?string $uri = null)
     {
         $challenge = \substr($response->headers->get('www-authenticate'), 7);
         $extractedChallenge = $this->extractAuthenticateHeader($challenge);
 
         $cnonce = generateNonce();
+        $uri ??= $this->route;
 
         $a1 = $password->password;
-        $a2 = hash($hash, $this->method . ':' . $this->route);
+        $a2 = hash($hash, $this->method . ':' . $uri);
         $response = hash(
             $hash,
             sprintf(
@@ -84,7 +85,7 @@ trait TestUtilsTrait
             $extractedChallenge['nonce'],
             $nc,
             $cnonce,
-            $this->route,
+            $uri,
             $extractedChallenge['qop'],
             $response,
             $extractedChallenge['opaque'],
