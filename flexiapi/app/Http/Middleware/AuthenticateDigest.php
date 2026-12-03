@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Response;
 use Illuminate\Http\Request;
 use Closure;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 use Validator;
 use Illuminate\Auth\Middleware\Authenticate;
@@ -82,7 +83,7 @@ class AuthenticateDigest extends Authenticate
             // Validation
             Validator::make($auth, [
                 'opaque' => 'required|in:' . $storedOpaque->opaque,
-                'uri' => 'in:/' . $request->path(),
+                'uri' => [Rule::in($this->acceptedDigestUris($request))],
                 'qop' => 'required|in:auth',
                 'realm' => 'required|in:' . $account->resolvedRealm,
                 'nc' => 'required',
@@ -205,6 +206,21 @@ class AuthenticateDigest extends Authenticate
     private function generateAuthHeader(string $realm, PasswordAlgorithm $algorithm, Opaque $opaque): string
     {
         return 'Digest realm="' . $realm . '",qop="auth",algorithm=' . $algorithm->value . ',nonce="' . $opaque->nonce . '",opaque="' . $opaque->opaque . '"';
+    }
+
+    /**
+     * The Digest uri is the request-target sent by the client (RFC 7616 §3.4),
+     * so it includes the base path when FlexiAPI is served under a prefix
+     * (e.g. /flexiapi/provisioning/me) and may include the query string.
+     * Laravel's path() strips both, so it can't be compared directly.
+     */
+    private function acceptedDigestUris(Request $request): array
+    {
+        return array_values(array_unique([
+            $request->getRequestUri(),
+            $request->getBaseUrl() . $request->getPathInfo(),
+            '/' . ltrim($request->path(), '/'),
+        ]));
     }
 
     private function extractFromHeader(string $string): string
