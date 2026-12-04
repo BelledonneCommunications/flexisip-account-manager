@@ -677,6 +677,121 @@ class ApiAccountTest extends TestCase
                 'domain' => $account->domain,
                 'password' => '123456',
             ])->assertJsonValidationErrors(['email']);
+
+        // Then, test with unique email deactivated.
+        Space::where('domain', $account->domain)->update(['unique_email' => false]);
+
+        $this->keyAuthenticated($admin)
+            ->json($this->method, $this->route, [
+                'username' => 'hop',
+                'email' => $email,
+                'domain' => $account->domain,
+                'password' => '123456',
+            ])->assertOk();
+
+        $this->assertDatabaseHas('accounts', [
+            'username' => 'hop',
+            'domain' => $account->domain,
+            'email' => $email
+        ]);
+    }
+
+    public function testUniqueEmailMultiDomains()
+    {
+        $email = 'collision@email.com';
+
+        $space1 = Space::factory()->create();
+        $space2 = Space::factory()->secondDomain()->create();
+
+        $account = Account::factory()->fromSpace($space2)->create();
+        $account->email = $email;
+        $account->save();
+
+        $superAdmin = Account::factory()->fromSpace($space1)->superAdmin()->create();
+        $superAdmin->generateUserApiKey();
+        $superAdmin->save();
+
+        $space2->unique_email = false;
+        $space2->save();
+
+        $this->keyAuthenticated($superAdmin)
+            ->json($this->method, $this->route, [
+                'username' => 'hop',
+                'domain' => $space2->domain,
+                'email' => $email,
+                'password' => '123456',
+            ])
+            ->assertOk()
+            ->assertJson([
+                'username' => 'hop',
+                'domain' => $space2->domain
+            ]);
+
+        $space1->unique_email = false;
+        $space1->save();
+        $space2->unique_email = true;
+        $space2->save();
+
+        $this->keyAuthenticated($superAdmin)
+            ->json($this->method, $this->route, [
+                'username' => 'hop2',
+                'domain' => $space2->domain,
+                'email' => $email,
+                'password' => '123456',
+            ])->assertJsonValidationErrors(['email']);
+    }
+
+    public function testEditUniqueEmailMultiDomains()
+    {
+        $email = 'collision@email.com';
+        $oldEmail = 'old@email.com';
+
+        $space1 = Space::factory()->create();
+        $space2 = Space::factory()->secondDomain()->create();
+
+        $accountWithTheEmail = Account::factory()->fromSpace($space2)->create();
+        $accountWithTheEmail->email = $email;
+        $accountWithTheEmail->save();
+
+        $account = Account::factory()->fromSpace($space2)->create();
+        $account->email = $oldEmail;
+        $account->save();
+
+        $superAdmin = Account::factory()->fromSpace($space1)->superAdmin()->create();
+        $superAdmin->generateUserApiKey();
+        $superAdmin->save();
+
+        $space2->unique_email = false;
+        $space2->save();
+
+        $this->keyAuthenticated($superAdmin)
+            ->json('PUT', $this->route . '/' . $account->id, [
+                'username' => $account->username,
+                'domain' => $space2->domain,
+                'email' => $email,
+            ])->assertOk();
+
+        // Without resending the domain the account lives in, the request should still succeed.
+        // It resolves the domain from the account itself.
+        $this->keyAuthenticated($superAdmin)
+            ->json('PUT', $this->route . '/' . $account->id, [
+                'username' => $account->username,
+                'email' => $email,
+            ])->assertOk();
+
+        $this->assertDatabaseHas('accounts', [
+            'id' => $account->id,
+            'email' => $email
+        ]);
+
+        $space2->unique_email = true;
+        $space2->save();
+
+        $this->keyAuthenticated($superAdmin)
+            ->json('PUT', $this->route . '/' . $account->id, [
+                'username' => $account->username,
+                'email' => $email,
+            ])->assertJsonValidationErrors(['email']);
     }
 
     public function testNonAsciiPasswordAdmin()
@@ -760,6 +875,13 @@ class ApiAccountTest extends TestCase
                 'display_name' => $newDisplayName
             ])
             ->assertJsonValidationErrorFor('algorithm');
+
+        $this->keyAuthenticated($admin)
+            ->json('PUT', $this->route . '/' . $account->id, [
+                'username' => $username,
+                'domain' => 'unknown.domain',
+            ])
+            ->assertJsonValidationErrorFor('domain');
 
         $this->keyAuthenticated($admin)
             ->json('PUT', $this->route . '/' . $account->id, [

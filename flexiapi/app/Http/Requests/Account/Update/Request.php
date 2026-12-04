@@ -23,6 +23,7 @@ namespace App\Http\Requests\Account\Update;
 use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rule;
 use App\Account;
+use App\Space;
 use App\Rules\BlacklistedUsername;
 use App\Rules\FilteredPhone;
 use App\Rules\IsNotPhoneNumber;
@@ -39,6 +40,9 @@ class Request extends BaseRequest
     public function rules()
     {
         $account = Account::findOrFail($this->route('account_id'));
+        $space = $this->has('domain')
+            ? resolveSpace($this)
+            : Space::where('domain', $account->domain)->first();
 
         return [
             'username' => [
@@ -55,7 +59,7 @@ class Request extends BaseRequest
             'admin' => 'missing',
             'activated' => 'missing',
             'domain' => 'exists:spaces,domain',
-            'email' => space()->unique_email
+            'email' => $space?->unique_email
                 ? [
                     'nullable',
                     'email',
