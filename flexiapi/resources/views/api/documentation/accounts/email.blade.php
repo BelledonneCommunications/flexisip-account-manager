@@ -9,7 +9,7 @@ Will return `403` if the account doesn't have a validated <a href='#account-crea
 
 JSON parameters:
 
-* `email` the new email address, must be unique if `ACCOUNT_EMAIL_UNIQUE` is set to `true`
+* `email` the new email address, must be unique if `unique email` is enabled in the space
 
 ### `POST /accounts/me/email`
 <span class="badge badge-info">User</span>

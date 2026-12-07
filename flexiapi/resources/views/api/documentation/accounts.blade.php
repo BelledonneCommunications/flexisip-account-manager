@@ -77,7 +77,7 @@ JSON parameters:
 * `domain` **not configurable by default**, must exist in one of the configured Spaces. Only configurable if the admin is a super admin. Otherwise the SIP domain of the corresponding space is used. Return 403 if the value doesn't resolve to a Space or if the Space is full.
 * `activated` optional, a boolean, set to `false` by default
 * `display_name` optional, string
-* `email` optional, must be an email, must be unique if `ACCOUNT_EMAIL_UNIQUE` is set to `true`
+* `email` optional, must be an email, must be unique if `unique email` is enabled in the space
 * `admin` optional, a boolean, set to `false` by default, create an admin account
 * `phone` optional, a valid phone number, set a phone number to the account
 * `dtmf_protocol` optional, values must be `sipinfo`, `sipmessage` or `rfc2833`
@@ -95,7 +95,7 @@ JSON parameters:
 * `password` minimum 6 characters
 * `algorithm` values can be `SHA-256` or `MD5`, will throw an error if the value is different than the Space configuration <span class="badge badge-message">Deprecated</span>
 * `display_name` optional, string
-* `email` optional, must be an email, must be unique if `ACCOUNT_EMAIL_UNIQUE` is set to `true`
+* `email` optional, must be an email, must be unique if `unique email` is enabled in the space
 * `admin` optional, a boolean, set to `false` by default
 * `phone` optional, a valid phone number, set a phone number to the account
 * `dtmf_protocol` optional, values must be `sipinfo`, `sipmessage` or `rfc2833`
