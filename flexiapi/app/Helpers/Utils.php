@@ -33,6 +33,14 @@ function space(): ?Space
     return is_object(request()->space) ? request()->space : null;
 }
 
+/**
+ * Return the Space the request actually targets, which can differ from space() when a super admin selects another domain.
+ */
+function resolveSpace(Request $request): ?Space
+{
+    return Space::where('domain', resolveDomain($request))->first();
+}
+
 function generateNonce(): string
 {
     return bin2hex(random_bytes(32));

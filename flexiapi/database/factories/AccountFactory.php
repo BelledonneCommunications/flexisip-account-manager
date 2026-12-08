@@ -87,10 +87,10 @@ class AccountFactory extends Factory
         ]);
     }
 
-    public function withEmail()
+    public function withEmail(?string $email = null)
     {
         return $this->state(fn (array $attributes) => [
-            'email' => $this->faker->email,
+            'email' => $email ?? $this->faker->email,
         ]);
     }
 

@@ -24,7 +24,6 @@ use App\Http\Requests\BaseRequest;
 use App\Password;
 use Illuminate\Validation\Rule;
 use App\Account;
-use App\Space;
 use App\Rules\BlacklistedUsername;
 use App\Rules\Dictionary;
 use App\Rules\FilteredPhone;
@@ -36,13 +35,14 @@ class Request extends BaseRequest
 {
     public function authorize()
     {
-        $space = Space::where('domain', resolveDomain($this))->first();
+        $space = resolveSpace($this);
         return ($space && !$space->isFull());
     }
 
     public function rules()
     {
         $domain = resolveDomain($this);
+        $space = resolveSpace($this);
 
         return [
             'username' => [
@@ -62,7 +62,7 @@ class Request extends BaseRequest
             'domain' => 'exists:spaces,domain',
             'dictionary' => [new Dictionary],
             'password' => ['required', 'min:' . Password::MINIMUM_LENGTH],
-            'email' => space()->unique_email
+            'email' => $space->unique_email
                 ? [
                     'sometimes',
                     'required',
