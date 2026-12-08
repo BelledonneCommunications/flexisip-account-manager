@@ -80,6 +80,7 @@
         @endif
 
         @include('parts.errors')
+        @include('parts.flash')
         @yield('content')
 
         @if (!isset($welcome) || $welcome == false)

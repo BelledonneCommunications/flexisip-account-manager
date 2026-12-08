@@ -1094,14 +1094,16 @@ select.list_toggle {
 
 .card.danger,
 .card.warning,
-.card.info {
+.card.info,
+.card.success {
     border: 1px solid var(--main-1);
     border-left: 4px solid var(--main-5);
 }
 
 .card.danger li .icon,
 .card.warning li .icon,
-.card.info li .icon {
+.card.info li .icon,
+.card.success li .icon {
     background-color: transparent;
 }
 
@@ -1139,6 +1141,18 @@ select.list_toggle {
 .card.info li p,
 .card.info li .icon {
     color: var(--info-6);
+}
+
+.card.success {
+    background-color: var(--success-1);
+    border-color: var(--success-5);
+    color: var(--success-5);
+    margin-bottom: 2rem;
+}
+
+.card.success li p,
+.card.success li .icon {
+    color: var(--success-6);
 }
 
 /** Breadcrumb **/
@@ -1277,20 +1291,6 @@ small a {
 
 small.error {
     color: var(--danger-5);
-}
-
-/** Errors box **/
-
-ul.errors {
-    background-color: var(--color-pink);
-    padding: 1rem;
-    border-radius: 1rem;
-}
-
-ul.errors li {
-    list-style-type: none;
-    margin: 0;
-    color: white;
 }
 
 span.line {

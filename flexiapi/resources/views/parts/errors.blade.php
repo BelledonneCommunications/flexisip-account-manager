@@ -5,10 +5,12 @@
         </small>
     @endforeach
 @elseif (isset($errors) && $errors->isNotEmpty() && is_int($errors->keys()[0]) && !isset($name))
-    <ul class="errors">
-        @foreach($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-    </ul>
+    <div class="card danger">
+        <ul>
+            @foreach($errors->all() as $error)
+            <li><p>{{ $error }}</p></li>
+            @endforeach
+        </ul>
+    </div>
 @endif
 
