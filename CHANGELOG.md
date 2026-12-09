@@ -51,6 +51,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
     - SESSION_DRIVER
     - CACHE_DRIVER
 
+### Security
+- **API:** Fix in 2.0.7 a mass assignment vulnerability on the public account creation endpoint allowed an unauthenticated attacker
+  to create a super administrator account.
+  See [GHSA-6h3h-xxmv-mp7r](https://github.com/BelledonneCommunications/flexisip-account-manager/security/advisories/GHSA-6h3h-xxmv-mp7r).
+
 ### Migrate from [1.6]
 
 1. Deploy the new version and migrate the database.
