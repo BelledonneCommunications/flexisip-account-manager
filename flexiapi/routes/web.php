@@ -100,7 +100,7 @@ Route::name('file.')->prefix('f')->controller(FileController::class)->group(func
     Route::get('{uuid}/{name}/download', 'download')->name('download');
 });
 
-Route::group(['middleware' => ['auth.jwt', 'auth.digest', 'auth.key']], function () {
+Route::group(['middleware' => ['auth.client_certificate', 'auth.jwt', 'auth.digest', 'auth.key']], function () {
     // vCard 4.0
     Route::get('contacts/vcard/{sip}', [ContactVcardController::class, 'show'])->name('account.contacts.vcard.show');
     Route::get('contacts/vcard', [ContactVcardController::class, 'index'])->name('account.contacts.vcard.index');
