@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Auth;
 class AccountClientCertificateAuthenticationTest extends TestCase
 {
     protected $route = '/provisioning/me';
+    protected $vcardRoute = '/contacts/vcard';
+    protected $vcardStorageRoute = '/vcards-storage';
     protected $wrongRoute = 'api/accounts/me';
     protected $method = 'GET';
 
@@ -106,6 +108,46 @@ CNF;
                 'SSL_CLIENT_CERT' => $csrOut
             ])->get($this->route)
             ->assertForbidden();
+    }
+
+    public function testVcardRoutes(): void
+    {
+        $account = Account::factory()->create();
+        $config = [
+            'digest_alg' => 'sha256',
+            'private_key_bits' => 2048,
+            'private_key_type' => OPENSSL_KEYTYPE_RSA,
+        ];
+        $csrOut = $this->generateCertificate(config: $config, cnSipUri: $account->sip_uri);
+
+        Space::where('domain', $account->domain)->update(['client_certificate_authentication' => true]);
+
+        $this->flushSession();
+        Auth::logout();
+
+        // Vcard routes
+
+        $this->get($this->vcardRoute)
+            ->assertUnauthorized();
+
+        $this->withServerVariables([
+            'SSL_CLIENT_CERT' => $csrOut
+        ])->get($this->vcardRoute)
+            ->assertOk();
+
+        $this->flushSession();
+        Auth::logout();
+
+        // Vcard Storage routes
+
+        $this->withServerVariables([])
+            ->get($this->vcardStorageRoute)
+            ->assertUnauthorized();
+
+        $this->withServerVariables([
+            'SSL_CLIENT_CERT' => $csrOut
+        ])->get($this->vcardStorageRoute)
+            ->assertOk();
     }
 
     private function generateCertificate(array $config, string $cnSipUri): string
