@@ -44,7 +44,7 @@ class TypeController extends Controller
         ]);
 
         $accountType = new AccountType;
-        $accountType->key = $request->get('key');
+        $accountType->key = $request->input('key');
         $accountType->save();
 
         return $accountType;
@@ -57,7 +57,7 @@ class TypeController extends Controller
         ]);
 
         $accountType = AccountType::findOrFail($accountTypeId);
-        $accountType->key = $request->get('key');
+        $accountType->key = $request->input('key');
         $accountType->save();
 
         return $accountType;

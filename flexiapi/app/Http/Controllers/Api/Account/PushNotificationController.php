@@ -24,12 +24,12 @@ class PushNotificationController extends Controller
             'call_id' => [new CallId],
         ]);
 
-        $fp = new FlexisipPusherConnector($request->get('pn_provider'), $request->get('pn_param'), $request->get('pn_prid'));
+        $fp = new FlexisipPusherConnector($request->input('pn_provider'), $request->input('pn_param'), $request->input('pn_prid'));
 
-        if ($fp->send(callId: $request->get('call_id'), type: $request->get('type'))) {
+        if ($fp->send(callId: $request->input('call_id'), type: $request->input('type'))) {
             Log::channel('events')->info('API: Push notification sent', [
-                'call_id' => $request->get('call_id'),
-                'type' => $request->get('type')
+                'call_id' => $request->input('call_id'),
+                'type' => $request->input('type')
             ]);
             return;
         }

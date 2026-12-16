@@ -38,7 +38,7 @@ class CreationRequestTokenController extends Controller
             ]
         ]);
 
-        $accountCreationRequestToken = AccountCreationRequestToken::where('token', $request->get('account_creation_request_token'))->firstOrFail();
+        $accountCreationRequestToken = AccountCreationRequestToken::where('token', $request->input('account_creation_request_token'))->firstOrFail();
 
         return view('account.creation_request_token.check', [
             'account_creation_request_token' => $accountCreationRequestToken
@@ -55,7 +55,7 @@ class CreationRequestTokenController extends Controller
             'h-captcha-response'  => captchaConfigured() ? 'required|HCaptcha' : '',
         ]);
 
-        $accountCreationRequestToken = AccountCreationRequestToken::where('token', $request->get('account_creation_request_token'))->firstOrFail();
+        $accountCreationRequestToken = AccountCreationRequestToken::where('token', $request->input('account_creation_request_token'))->firstOrFail();
         $accountCreationRequestToken->validated_at = Carbon::now();
         $accountCreationRequestToken->save();
 

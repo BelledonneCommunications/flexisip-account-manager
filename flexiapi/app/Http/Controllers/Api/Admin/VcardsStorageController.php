@@ -46,7 +46,7 @@ class VcardsStorageController extends Controller
             'vcard' => ['required', new Vcard]
         ]);
 
-        $vcardo = VObject\Reader::read($request->get('vcard'));
+        $vcardo = VObject\Reader::read($request->input('vcard'));
 
         if ($request->space->accounts()->findOrFail($accountId)->vcardsStorage()->where('uuid', $vcardo->UID)->first()) {
             abort(409, 'Vcard already exists');
@@ -67,7 +67,7 @@ class VcardsStorageController extends Controller
             'vcard' => ['required', new Vcard]
         ]);
 
-        $vcardo = VObject\Reader::read($request->get('vcard'));
+        $vcardo = VObject\Reader::read($request->input('vcard'));
 
         if ($vcardo->UID != $uuid) {
             abort(422, 'UUID should be the same');

@@ -51,8 +51,8 @@ class ActionController extends Controller
 
         $accountAction = new AccountAction;
         $accountAction->account_id = $account->id;
-        $accountAction->key = $request->get('key');
-        $accountAction->code = $request->get('code');
+        $accountAction->key = $request->input('key');
+        $accountAction->code = $request->input('code');
         $accountAction->save();
 
         return $accountAction;
@@ -71,8 +71,8 @@ class ActionController extends Controller
                                 ->actions()
                                 ->where('id', $actionId)
                                 ->firstOrFail();
-        $accountAction->key = $request->get('key');
-        $accountAction->code = $request->get('code');
+        $accountAction->key = $request->input('key');
+        $accountAction->code = $request->input('code');
         $accountAction->save();
 
         return $accountAction;

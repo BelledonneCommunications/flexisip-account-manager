@@ -26,8 +26,8 @@ class CardDavServerController extends Controller
         $carddavServer = new SpaceCardDavServer;
         $carddavServer->space_id = $space->id;
         $carddavServer->fill($request->validated());
-        $carddavServer->enabled = $request->has('enabled') && (bool)$request->get('enabled');
-        $carddavServer->use_exact_match_policy = $request->has('use_exact_match_policy') && (bool)$request->get('use_exact_match_policy');
+        $carddavServer->enabled = $request->has('enabled') && (bool)$request->input('enabled');
+        $carddavServer->use_exact_match_policy = $request->has('use_exact_match_policy') && (bool)$request->input('use_exact_match_policy');
 
         return $carddavServer->save();
     }
@@ -38,8 +38,8 @@ class CardDavServerController extends Controller
 
         $carddavServer = $space->carddavServers()->findOrFail($carddavServerId);
         $carddavServer->fill($request->validated());
-        $carddavServer->enabled = $request->has('enabled') && (bool)$request->get('enabled');
-        $carddavServer->use_exact_match_policy = $request->has('use_exact_match_policy') && (bool)$request->get('use_exact_match_policy');
+        $carddavServer->enabled = $request->has('enabled') && (bool)$request->input('enabled');
+        $carddavServer->use_exact_match_policy = $request->has('use_exact_match_policy') && (bool)$request->input('use_exact_match_policy');
 
         return $carddavServer->save();
     }

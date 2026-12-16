@@ -45,8 +45,8 @@ class ContactsListController extends Controller
 
         $contactsList = new ContactsList;
         $contactsList->space_id = $request->space->id;
-        $contactsList->title = $request->get('title');
-        $contactsList->description = $request->get('description');
+        $contactsList->title = $request->input('title');
+        $contactsList->description = $request->input('description');
         $contactsList->save();
 
         return $contactsList;
@@ -61,8 +61,8 @@ class ContactsListController extends Controller
 
         $contactsList = ContactsList::findOrFail($contactsListId);
         $contactsList->space_id = $request->space->id;
-        $contactsList->title = $request->get('title');
-        $contactsList->description = $request->get('description');
+        $contactsList->title = $request->input('title');
+        $contactsList->description = $request->input('description');
         $contactsList->save();
 
         return $contactsList;

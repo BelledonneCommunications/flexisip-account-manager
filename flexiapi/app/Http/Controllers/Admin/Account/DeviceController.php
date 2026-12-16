@@ -67,10 +67,10 @@ class DeviceController extends Controller
         $connector = new FlexisipRedisConnector;
         $account = Account::findOrFail($accountId);
 
-        if ($connector->deleteDevice($account->identifier, $request->get('uuid'))) {
+        if ($connector->deleteDevice($account->identifier, $request->input('uuid'))) {
             return redirect()->route('admin.account.show', $account);
         }
 
-        return redirect()->route('admin.account.device.delete', [$account, $request->get('uuid')])->withErrors(['Device cannot be deleted']);
+        return redirect()->route('admin.account.device.delete', [$account, $request->input('uuid')])->withErrors(['Device cannot be deleted']);
     }
 }

@@ -56,7 +56,7 @@ class DeviceController extends Controller
     public function destroy(Request $request)
     {
         $connector = new FlexisipRedisConnector;
-        $connector->deleteDevice($request->user()->identifier, $request->get('uuid'));
+        $connector->deleteDevice($request->user()->identifier, $request->input('uuid'));
 
         return match ($request->input('from')) {
             'dashboard' => redirect()->route('account.dashboard'),

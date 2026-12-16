@@ -44,9 +44,9 @@ class CreationTokenController extends Controller
             'pn_prid' => [new PnPrid],
         ]);
 
-        $last = AccountCreationToken::where('pn_provider', $request->get('pn_provider'))
-            ->where('pn_param', $request->get('pn_param'))
-            ->where('pn_prid', $request->get('pn_prid'))
+        $last = AccountCreationToken::where('pn_provider', $request->input('pn_provider'))
+            ->where('pn_param', $request->input('pn_param'))
+            ->where('pn_prid', $request->input('pn_prid'))
             ->where('created_at', '>=', Carbon::now()->subMinutes(config('app.account_creation_token_retry_minutes'))->toDateTimeString())
             ->where('used', true)
             ->latest()
@@ -59,9 +59,9 @@ class CreationTokenController extends Controller
 
         $token = new AccountCreationToken;
         $token->token = Str::random(WebAuthenticateController::$emailCodeSize);
-        $token->pn_provider = $request->get('pn_provider');
-        $token->pn_param = $request->get('pn_param');
-        $token->pn_prid = $request->get('pn_prid');
+        $token->pn_provider = $request->input('pn_provider');
+        $token->pn_param = $request->input('pn_param');
+        $token->pn_prid = $request->input('pn_prid');
         $token->fillRequestInfo($request);
 
         $fp = new FlexisipPusherConnector($token->pn_provider, $token->pn_param, $token->pn_prid);
@@ -84,7 +84,7 @@ class CreationTokenController extends Controller
             ]
         ]);
 
-        $creationRequestToken = AccountCreationRequestToken::where('token', $request->get('account_creation_request_token'))
+        $creationRequestToken = AccountCreationRequestToken::where('token', $request->input('account_creation_request_token'))
             ->where('used', false)
             ->first();
 
@@ -106,7 +106,7 @@ class CreationTokenController extends Controller
 
     public function consume(Request $request)
     {
-        $accountCreationToken = AccountCreationToken::where('token', $request->get('account_creation_token'))
+        $accountCreationToken = AccountCreationToken::where('token', $request->input('account_creation_token'))
             ->where('used', false)
             ->where('account_id', null)
             ->first();

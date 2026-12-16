@@ -13,11 +13,11 @@
             @method('post')
 
             <div>
-                <input type="date" name="from" value="{{ $request->get('from') }}" onchange="this.form.submit()">
+                <input type="date" name="from" value="{{ $request->input('from') }}" onchange="this.form.submit()">
                 <label for="from">{{ __('From') }}</label>
             </div>
             <div>
-                <input type="date" name="to" value="{{ $request->get('to') }}" onchange="this.form.submit()">
+                <input type="date" name="to" value="{{ $request->input('to') }}" onchange="this.form.submit()">
                 <label for="to">{{ __('To') }}</label>
             </div>
 
@@ -32,7 +32,7 @@
                     </option>
                     @foreach ($contacts_lists as $key => $name)
                         <option value="{{ $key }}"
-                            @if (request()->get('contacts_list', '') == $key) selected="selected" @endif>
+                            @if (request()->input('contacts_list', '') == $key) selected="selected" @endif>
                             {{ $name }}
                         </option>
                     @endforeach

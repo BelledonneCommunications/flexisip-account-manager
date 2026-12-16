@@ -34,8 +34,8 @@ class VoicemailController extends Controller
 
         $voicemail = new AccountFile;
         $voicemail->account_id = $account->id;
-        $voicemail->sip_from = $request->get('sip_from');
-        $voicemail->content_type = $request->get('content_type');
+        $voicemail->sip_from = $request->input('sip_from');
+        $voicemail->content_type = $request->input('content_type');
         $voicemail->save();
 
         $voicemail->append(['upload_url', 'max_upload_size']);
