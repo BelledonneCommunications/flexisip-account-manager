@@ -48,7 +48,7 @@ class TypeController extends Controller
         ]);
 
         $accountType = new AccountType;
-        $accountType->key = $request->get('key');
+        $accountType->key = $request->input('key');
         $accountType->save();
 
         return redirect()->route('admin.account.type.index');
@@ -73,7 +73,7 @@ class TypeController extends Controller
         ]);
 
         $accountType = AccountType::findOrFail($typeId);
-        $accountType->key = $request->get('key');
+        $accountType->key = $request->input('key');
         $accountType->save();
 
         return redirect()->route('admin.account.type.index');

@@ -81,5 +81,18 @@ class ApiPushNotificationTest extends TestCase
                 'type' => $this->type,
                 'call_id' => 'call_id-123'
             ])->assertJsonValidationErrors(['pn_param']);
+
+        // We cannot inject the values from the URI params
+        $this->keyAuthenticated($account)
+            ->json(
+                $this->method,
+                url()->query($this->tokenRoute, ['pn_param' => $this->pnParam . ',']),
+                [
+                    'pn_provider' => $this->pnProvider,
+                    'pn_prid' => $this->pnPrid,
+                    'type' => $this->type,
+                    'call_id' => 'call_id-123'
+                ]
+            )->assertJsonValidationErrors(['pn_param']);
     }
 }

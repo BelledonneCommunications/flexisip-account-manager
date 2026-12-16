@@ -51,8 +51,8 @@ class ApiKeyController extends Controller
 
         $apiKey = new ApiKey;
         $apiKey->account_id = $request->user()->id;
-        $apiKey->name = $request->get('name');
-        $apiKey->expires_after_last_used_minutes = $request->get('expires_after_last_used_minutes');
+        $apiKey->name = $request->input('name');
+        $apiKey->expires_after_last_used_minutes = $request->input('expires_after_last_used_minutes');
         $apiKey->last_used_at = Carbon::now();
         $apiKey->key = Str::random(40);
         $apiKey->save();
@@ -69,7 +69,7 @@ class ApiKeyController extends Controller
 
     public function destroy(Request $request)
     {
-        $this->getApiKeysQuery($request)->where('key', $request->get('key'))->delete();
+        $this->getApiKeysQuery($request)->where('key', $request->input('key'))->delete();
 
         return redirect()->route('admin.api_keys.index');
     }

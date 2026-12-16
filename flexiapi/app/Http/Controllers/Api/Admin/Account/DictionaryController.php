@@ -43,7 +43,7 @@ class DictionaryController extends Controller
         ]);
 
         $account = $request->space->accounts()->findOrFail($accountId);
-        $result = $account->setDictionaryEntry($key, $request->get('value'));
+        $result = $account->setDictionaryEntry($key, $request->input('value'));
 
         if (function_exists('accountServiceAccountEditedHook')) {
             $account->refresh();

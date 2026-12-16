@@ -57,7 +57,7 @@ class ContactController extends Controller
         ]);
 
         $account = Account::findOrFail($accountId);
-        $contact = Account::sip($request->get('sip'))->first();
+        $contact = Account::sip($request->input('sip'))->first();
 
         if (!$contact) {
             return redirect()->back()->withErrors([
@@ -87,7 +87,7 @@ class ContactController extends Controller
     public function destroy(Request $request, int $accountId)
     {
         $account = Account::findOrFail($accountId);
-        $contact = $account->contacts()->where('id', $request->get('contact_id'))->firstOrFail();
+        $contact = $account->contacts()->where('id', $request->input('contact_id'))->firstOrFail();
 
         $account->contacts()->detach($contact->id);
 

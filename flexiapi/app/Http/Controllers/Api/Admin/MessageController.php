@@ -54,7 +54,7 @@ class MessageController extends Controller
                     $connection->close();
                 });
 
-                $connection->write("message sip:" . $request->get('to') . " " . $request->get('body') . "\n");
+                $connection->write("message sip:" . $request->input('to') . " " . $request->input('body') . "\n");
             }, function (\Exception $e) {
                 Log::error($e->getMessage());
             });

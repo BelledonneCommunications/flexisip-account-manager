@@ -50,8 +50,8 @@ class ActionController extends Controller
 
         $accountAction = new AccountAction;
         $accountAction->account_id = $account->id;
-        $accountAction->key = $request->get('key');
-        $accountAction->code = $request->get('code');
+        $accountAction->key = $request->input('key');
+        $accountAction->code = $request->input('code');
         $accountAction->save();
 
         Log::channel('events')->info('Web Admin: Account action created', ['id' => $account->identifier, 'action' => $accountAction->key]);
@@ -85,8 +85,8 @@ class ActionController extends Controller
         $accountAction = $account->actions()
             ->where('id', $actionId)
             ->firstOrFail();
-        $accountAction->key = $request->get('key');
-        $accountAction->code = $request->get('code');
+        $accountAction->key = $request->input('key');
+        $accountAction->code = $request->input('code');
         $accountAction->save();
 
         Log::channel('events')->info('Web Admin: Account action updated', ['id' => $account->identifier, 'action' => $accountAction->key]);

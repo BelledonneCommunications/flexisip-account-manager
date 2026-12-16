@@ -254,7 +254,7 @@ class ImportController extends Controller
             ? $request->input('domain')
             : $request->user()->domain;
 
-        $lines = $this->csvToCollection(storage_path('app/' . $request->get('file_path')));
+        $lines = $this->csvToCollection(storage_path('app/' . $request->input('file_path')));
 
         $accounts = [];
         $now = Carbon::now();
