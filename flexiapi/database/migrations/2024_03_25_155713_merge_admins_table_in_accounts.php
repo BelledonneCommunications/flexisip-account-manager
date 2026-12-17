@@ -4,6 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Carbon\Carbon;
 
 return new class extends Migration {
     public function up()
@@ -34,8 +35,8 @@ return new class extends Migration {
         foreach (DB::table('accounts')->where('admin', true)->get(['id']) as $account) {
             DB::table('admins')->insert([
                 'account_id' => (string)$account->id,
-                'created_at' => \Carbon\Carbon::now(),
-                'updated_at' => \Carbon\Carbon::now(),
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
             ]);
         }
 

@@ -20,16 +20,19 @@
 
 namespace Tests\Feature;
 
-use App\Password;
+use App\Account;
+use App\Space;
 use App\SpaceOIDCAuthenticationConfiguration;
+use App\SpaceOIDCAuthenticationConfigurationKey;
 use DateTimeImmutable;
-use Lcobucci\Clock\FrozenClock;
-use Lcobucci\JWT\Builder;
-use Lcobucci\JWT\JwtFacade;
+use Lcobucci\JWT\Encoding\ChainedFormatter;
+use Lcobucci\JWT\Encoding\JoseEncoder;
+use Lcobucci\JWT\Signer;
 use Lcobucci\JWT\UnencryptedToken;
 use Lcobucci\JWT\Signer\Key\InMemory;
 use Lcobucci\JWT\Signer\Rsa\Sha256;
 use Lcobucci\JWT\Signer\Rsa\Sha512;
+use Lcobucci\JWT\Token\Builder;
 use Tests\TestCase;
 use Illuminate\Support\Facades\Auth;
 
@@ -40,13 +43,36 @@ class AccountJWTAuthenticationTest extends TestCase
     protected $method = 'GET';
     protected $serverPrivateKeyPem = null;
     protected $serverPublicKeyPem = null;
-
-    protected $routeAccountMe = '/api/accounts/me';
+    protected string $routeAccountMe = '/api/accounts/me';
+    protected const DEFAULT_ISS = 'http://example.org/';
+    protected const DEFAULT_AUDIENCE = 'aud';
 
     public function setUp(): void
     {
         parent::setUp();
         $this->generateKeyPair();
+    }
+
+    public function testSpaceAPI()
+    {
+        Space::factory()->create();
+
+        $admin = Account::factory()->superAdmin()->create();
+        $admin->generateUserApiKey();
+
+        $oidcConfiguration = SpaceOIDCAuthenticationConfiguration::factory()
+            ->withSpaceId($admin->space->id)
+            ->has(SpaceOIDCAuthenticationConfigurationKey::factory(['public_key' => $this->serverPublicKeyPem]), 'keys')
+            ->create();
+
+        $this->keyAuthenticated($admin)
+            ->json($this->method, '/api/spaces')
+            ->assertJsonFragment(['audience' => $oidcConfiguration->audience])
+            ->assertJsonFragment(['realm' => $oidcConfiguration->realm])
+            ->assertJsonMissing(['public_key' => $this->serverPublicKeyPem])
+            ->assertJsonMissing(['client_id' => $oidcConfiguration->client_id])
+            ->assertJsonMissing(['client_secret' => $oidcConfiguration->client_secret])
+            ->assertOk();
     }
 
     public function testBaseProvisioning()
@@ -56,97 +82,102 @@ class AccountJWTAuthenticationTest extends TestCase
             return;
         }
 
-        $password = Password::factory()->create();
-        $domain = 'sip_provisioning.example.com';
+        $account = Account::factory()->withEmail()->create();
 
-        $space = \App\Space::where('domain', $password->account->domain)->first();
-        $space->update(['host' => $domain,]);
+        $secondSpace = Space::factory()->secondDomain()->create();
+        $otherDomainAccount = Account::factory()->withEmail()->fromSpace($secondSpace)->create();
 
-        SpaceOIDCAuthenticationConfiguration::factory()->withSpaceId($space->id)->create([
-            'public_key' => $this->serverPublicKeyPem,
+        SpaceOIDCAuthenticationConfiguration::factory()
+            ->withSpaceId($account->space->id)
+            ->has(SpaceOIDCAuthenticationConfigurationKey::factory(['public_key' => $this->serverPublicKeyPem]), 'keys')
+            ->create();
+
+        $account->space->refresh();
+        $account->space->oidcAuthenticationConfiguration->update([
+            'authorization_server' => self::DEFAULT_ISS,
+            'audience' => self::DEFAULT_AUDIENCE
         ]);
-
-        $space->refresh();
-
-        config()->set('app.sip_domain', $domain);
 
         $this->get($this->route)->assertStatus(400);
 
-        $clock = new FrozenClock(new DateTimeImmutable);
-
-        $token = (new JwtFacade(clock: $clock))->issue(
-            new Sha256,
-            InMemory::plainText($this->serverPrivateKeyPem),
-            static fn (
-                Builder $builder,
-                DateTimeImmutable $issuedAt
-            ): Builder => $builder->withClaim('email', $password->account->email)
-        );
-
+        $token = $this->generateToken(claimId: 'email', claimValue: $account->email);
         $this->checkToken($token);
+
+        // Incorrect ISS
+
+        $token = $this->generateToken(claimId: 'email', claimValue: $account->email, iss: 'https://wrongone.com/');
+
+        $response = $this->withHeaders([
+            'Authorization' => 'Bearer ' . $token->toString(),
+            'x-linphone-provisioning' => true,
+        ])
+            ->get($this->accountRoute)
+            ->assertUnauthorized();
+
+        // Incorect audience
+
+        $token = $this->generateToken(claimId: 'email', claimValue: $account->email, audience: 'wrong_audience');
+
+        $response = $this->withHeaders([
+            'Authorization' => 'Bearer ' . $token->toString(),
+            'x-linphone-provisioning' => true,
+        ])
+            ->get($this->accountRoute)
+            ->assertHeaderContains('www-authenticate', 'Token not permitted')
+            ->assertUnauthorized();
+
+        // Other domain account
+
+        $token = $this->generateToken(claimId: 'email', claimValue: $otherDomainAccount->email);
+
+        $this->withHeaders([
+            'Authorization' => 'Bearer ' . $token->toString(),
+            'x-linphone-provisioning' => true,
+        ])
+            ->get($this->accountRoute)
+            ->assertUnauthorized()
+            ->assertHeaderContains('www-authenticate', 'realm="' . $account->space->domain . '"');
+
+        $token = $this->generateToken(claimId: 'sip_identity', claimValue: $otherDomainAccount->sip_uri);
+
+        $this->withHeaders([
+            'Authorization' => 'Bearer ' . $token->toString(),
+            'x-linphone-provisioning' => true,
+        ])
+            ->get($this->accountRoute)
+            ->assertUnauthorized();
 
         // SIP identifier
 
-        $token = (new JwtFacade(clock: $clock))->issue(
-            new Sha256,
-            InMemory::plainText($this->serverPrivateKeyPem),
-            static fn (
-                Builder $builder,
-                DateTimeImmutable $issuedAt
-            ): Builder => $builder->withClaim('sip_identity', 'sip:' . $password->account->username . '@' . $password->account->domain)
-        );
-
-        $this->checkToken($token);
-
-        // Handle empty sso_sip_identifier
-        $token = (new JwtFacade(clock: $clock))->issue(
-            new Sha256,
-            InMemory::plainText($this->serverPrivateKeyPem),
-            static fn (
-                Builder $builder,
-                DateTimeImmutable $issuedAt
-            ): Builder => $builder->withClaim('sip_identity', 'sip:' . $password->account->username . '@' . $password->account->domain)
-        );
+        $token = $this->generateToken(claimId: 'sip_identity', claimValue: $account->sip_uri);
 
         $this->checkToken($token);
 
         // Custom SIP identifier
         $otherIdentifier = 'sip_other_identifier';
-        $space->oidcAuthenticationConfiguration->update(['sip_identifier' => 'sip_other_identifier']);
 
-        $token = (new JwtFacade(clock: $clock))->issue(
-            new Sha256,
-            InMemory::plainText($this->serverPrivateKeyPem),
-            static fn (
-                Builder $builder,
-                DateTimeImmutable $issuedAt
-            ): Builder => $builder->withClaim($otherIdentifier, 'sip:' . $password->account->username . '@' . $password->account->domain)
-        );
+        $account->space->oidcAuthenticationConfiguration->update(['sip_id_claim' => 'sip_other_identifier']);
+
+        $token = $this->generateToken(claimId: $otherIdentifier, claimValue: $account->sip_uri);
 
         $this->checkToken($token);
 
         // Sha512
-        $token = (new JwtFacade(clock: $clock))->issue(
-            new Sha512,
-            InMemory::plainText($this->serverPrivateKeyPem),
-            static fn (
-                Builder $builder,
-                DateTimeImmutable $issuedAt
-            ): Builder => $builder->withClaim('email', $password->account->email)
+
+        $token = $this->generateToken(
+            claimId: 'email',
+            claimValue: $account->email,
+            signer: new Sha512
         );
 
         $this->checkToken($token);
 
         // Expired token
-        $oldClock = new FrozenClock(new DateTimeImmutable('2022-06-24 22:51:10'));
 
-        $token = (new JwtFacade(clock: $oldClock))->issue(
-            new Sha256,
-            InMemory::plainText($this->serverPrivateKeyPem),
-            static fn (
-                Builder $builder,
-                DateTimeImmutable $issuedAt
-            ): Builder => $builder->withClaim('email', $password->account->email)
+        $token = $this->generateToken(
+            claimId: 'email',
+            claimValue: $account->email,
+            dateTime: new DateTimeImmutable('2022-06-24 22:51:10')
         );
 
         $this->flushSession();
@@ -157,7 +188,7 @@ class AccountJWTAuthenticationTest extends TestCase
             'x-linphone-provisioning' => true,
         ])
             ->get($this->accountRoute)
-            ->assertStatus(401);
+            ->assertUnauthorized();
 
         $this->assertStringContainsString('invalid_token', $response->headers->get('WWW-Authenticate'));
 
@@ -167,19 +198,15 @@ class AccountJWTAuthenticationTest extends TestCase
             'x-linphone-provisioning' => true,
         ])
             ->get($this->accountRoute)
-            ->assertStatus(401);
+            ->assertUnauthorized();
 
-        $this->assertStringContainsString($space->oidc_authentication_bearer . ', ', $response->headers->get('WWW-Authenticate'));
+        $this->assertStringContainsString($account->space->oidc_authentication_bearer . ', ', $response->headers->get('WWW-Authenticate'));
         $this->assertStringContainsString('invalid_token', $response->headers->get('WWW-Authenticate'));
 
         // Wrong email
-        $token = (new JwtFacade(clock: $clock))->issue(
-            new Sha256,
-            InMemory::plainText($this->serverPrivateKeyPem),
-            static fn (
-                Builder $builder,
-                DateTimeImmutable $issuedAt
-            ): Builder => $builder->withClaim('email', 'unknow@man.org')
+        $token = $this->generateToken(
+            claimId: 'email',
+            claimValue: 'unknown@man.org'
         );
 
         $this->withHeaders([
@@ -187,27 +214,24 @@ class AccountJWTAuthenticationTest extends TestCase
             'x-linphone-provisioning' => true,
         ])
             ->get($this->accountRoute)
-            ->assertStatus(403);
+            ->assertUnauthorized();
 
         // Wrong signature key
-        $keys = openssl_pkey_new(array("private_key_bits" => 4096, "private_key_type" => OPENSSL_KEYTYPE_RSA));
+        $keys = openssl_pkey_new(["private_key_bits" => 4096, "private_key_type" => OPENSSL_KEYTYPE_RSA]);
         openssl_pkey_export($keys, $wrongServerPrivateKeyPem);
 
-        $wrongToken = (new JwtFacade(clock: $clock))->issue(
-            new Sha256,
-            InMemory::plainText($wrongServerPrivateKeyPem),
-            static fn (
-                Builder $builder,
-                DateTimeImmutable $issuedAt
-            ): Builder => $builder->withClaim('email', $password->account->email)
+        $token = $this->generateToken(
+            privateKey: $wrongServerPrivateKeyPem,
+            claimId: 'email',
+            claimValue: $account->email
         );
 
         $this->withHeaders([
-            'Authorization' => 'Bearer ' . $wrongToken->toString(),
+            'Authorization' => 'Bearer ' . $token->toString(),
             'x-linphone-provisioning' => true,
         ])
             ->get($this->accountRoute)
-            ->assertStatus(401);
+            ->assertUnauthorized();
     }
 
     public function testAuthBearerUrl()
@@ -217,17 +241,16 @@ class AccountJWTAuthenticationTest extends TestCase
             return;
         }
 
-        $password = Password::factory()->create();
-        $space = \App\Space::where('domain', $password->account->domain)->first();
+        $account = Account::factory()->create();
+        $space = Space::where('domain', $account->domain)->first();
 
-        SpaceOIDCAuthenticationConfiguration::factory()->withSpaceId($space->id)->create([
-            'public_key' => $this->serverPublicKeyPem,
-        ]);
-
-        $space->refresh();
+        SpaceOIDCAuthenticationConfiguration::factory()
+            ->withSpaceId($space->id)
+            ->has(SpaceOIDCAuthenticationConfigurationKey::factory(['public_key' => $this->serverPublicKeyPem]), 'keys')
+            ->create();
 
         $response = $this->json($this->method, $this->routeAccountMe)
-            ->assertStatus(401);
+            ->assertUnauthorized();
 
         $this->assertStringContainsString(
             'Bearer ' . $space->oidc_authentication_bearer,
@@ -237,7 +260,7 @@ class AccountJWTAuthenticationTest extends TestCase
         // Wrong From
         $this->withHeaders(['From' => 'sip:missing@username'])
             ->json($this->method, $this->routeAccountMe)
-            ->assertStatus(401);
+            ->assertUnauthorized();
 
         $this->assertStringContainsString(
             'Bearer ' . $space->oidc_authentication_bearer,
@@ -249,12 +272,35 @@ class AccountJWTAuthenticationTest extends TestCase
             'Authorization' => 'Bearer 1234'
         ])
             ->json($this->method, $this->routeAccountMe)
-            ->assertStatus(401);
+            ->assertUnauthorized();
 
         $this->assertStringContainsString(
             'Bearer ' . $space->oidc_authentication_bearer,
             $response->headers->all()['www-authenticate'][0]
         );
+    }
+
+    protected function generateToken(
+        string $claimId,
+        string $claimValue,
+        ?string $iss = self::DEFAULT_ISS,
+        ?Signer $signer = new Sha256,
+        ?DateTimeImmutable $dateTime = new DateTimeImmutable,
+        ?string $audience = self::DEFAULT_AUDIENCE,
+        ?string $privateKey = null
+    ): UnencryptedToken {
+        $privateKey ??= $this->serverPrivateKeyPem;
+
+        return (Builder::new(
+            new JoseEncoder,
+            ChainedFormatter::default()
+        )
+            ->issuedBy($iss)
+            ->issuedAt($dateTime)
+            ->expiresAt($dateTime->modify('+1 hour'))
+            ->permittedFor($audience)
+            ->withClaim($claimId, $claimValue)
+            ->getToken($signer, InMemory::plainText($privateKey)));
     }
 
     protected function checkToken(UnencryptedToken $token): void
@@ -266,6 +312,6 @@ class AccountJWTAuthenticationTest extends TestCase
             ->get($this->accountRoute)
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml')
-            ->assertSee('ha1');
+            ->assertSee('http://www.linphone.org/xsds/lpconfig.xsd');
     }
 }
