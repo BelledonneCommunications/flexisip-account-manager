@@ -66,6 +66,33 @@ class ApiAuthenticationTest extends TestCase
         $response->assertOk();
     }
 
+    public function testAuthenticationWrongUri()
+    {
+        $password = Password::factory()->create();
+        $response = $this->generateFirstResponse($password);
+
+        $response = $this->withHeaders([
+            'From' => 'sip:' . $password->account->identifier,
+            'Authorization' => $this->generateDigest($password, $response, uri: '/api/accounts/me/devices'),
+        ])->json($this->method, $this->route);
+
+        $response->assertJsonValidationErrors('uri');
+    }
+
+    public function testAuthenticationWithQueryString()
+    {
+        $password = Password::factory()->create();
+        $route = $this->route . '?foo=bar';
+        $response = $this->generateFirstResponse($password, route: $route);
+
+        $response = $this->withHeaders([
+            'From' => 'sip:' . $password->account->identifier,
+            'Authorization' => $this->generateDigest($password, $response, uri: $route),
+        ])->json($this->method, $route);
+
+        $response->assertOk();
+    }
+
     public function testMultiHash()
     {
         // Two password and we link the second to the first related account

@@ -23,6 +23,7 @@ namespace Tests;
 use App\Password;
 use App\Account;
 use App\Enums\PasswordAlgorithm;
+use Illuminate\Testing\TestResponse;
 
 trait TestUtilsTrait
 {
@@ -55,15 +56,22 @@ trait TestUtilsTrait
         ]);
     }
 
-    protected function generateDigest(Password $password, $response, $hash = 'md5', $nc = '00000001')
-    {
+    protected function generateDigest(
+        Password $password,
+        TestResponse $response,
+        ?string $hash = 'md5',
+        ?string $nc = '00000001',
+        ?string $uri = null
+    ): string {
         $challenge = \substr($response->headers->get('www-authenticate'), 7);
         $extractedChallenge = $this->extractAuthenticateHeader($challenge);
 
         $cnonce = generateNonce();
 
         $a1 = $password->password;
-        $a2 = hash($hash, $this->method . ':' . $this->route);
+
+        $uri ??= $this->route;
+        $a2 = hash($hash, $this->method . ':' . $uri);
         $response = hash(
             $hash,
             sprintf(
@@ -84,7 +92,7 @@ trait TestUtilsTrait
             $extractedChallenge['nonce'],
             $nc,
             $cnonce,
-            $this->route,
+            $uri,
             $extractedChallenge['qop'],
             $response,
             $extractedChallenge['opaque'],

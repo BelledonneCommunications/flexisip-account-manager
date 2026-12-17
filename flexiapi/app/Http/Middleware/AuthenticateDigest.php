@@ -23,6 +23,7 @@ namespace App\Http\Middleware;
 use App\Account;
 use App\Enums\PasswordAlgorithm;
 use App\Opaque;
+use App\Rules\DigestUri;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Response;
 use Illuminate\Http\Request;
@@ -82,7 +83,7 @@ class AuthenticateDigest extends Authenticate
             // Validation
             Validator::make($auth, [
                 'opaque' => 'required|in:' . $storedOpaque->opaque,
-                'uri' => 'in:/' . $request->path(),
+                'uri' => [new DigestUri],
                 'qop' => 'required|in:auth',
                 'realm' => 'required|in:' . $account->resolvedRealm,
                 'nc' => 'required',
