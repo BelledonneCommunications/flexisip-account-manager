@@ -1,9 +1,3 @@
-rocky8-test:
-  extends: .rocky-test
-  image: gitlab.linphone.org:4567/bc/public/docker/rocky8-php:$ROCKY_8_IMAGE_VERSION
-  needs:
-    - rocky8-package
-
 rocky9-test:
   extends: .rocky-test
   image: gitlab.linphone.org:4567/bc/public/docker/rocky9-php:$ROCKY_9_IMAGE_VERSION
@@ -27,12 +21,6 @@ rocky10-test:
     - php artisan key:generate
     - vendor/bin/phpunit --log-junit $CI_PROJECT_DIR/flexiapi_phpunit.log
 
-debian12-test:
-  extends: .debian-test
-  image: gitlab.linphone.org:4567/bc/public/docker/debian12-php:$DEBIAN_12_IMAGE_VERSION
-  needs:
-    - debian12-package
-
 debian13-test:
   extends: .debian-test
   image: gitlab.linphone.org:4567/bc/public/docker/debian13-php:$DEBIAN_13_IMAGE_VERSION
@@ -53,9 +41,9 @@ debian13-test:
 
 mysql-latest-test:
   extends: .test
-  image: gitlab.linphone.org:4567/bc/public/docker/debian12-php:$DEBIAN_12_IMAGE_VERSION
+  image: gitlab.linphone.org:4567/bc/public/docker/debian13-php:$DEBIAN_13_IMAGE_VERSION
   needs:
-    - debian12-package
+    - debian13-package
   services:
     - mysql
   variables:

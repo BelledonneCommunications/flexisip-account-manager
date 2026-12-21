@@ -1,11 +1,3 @@
-rocky8-deploy:
-  extends: .deploy
-  script:
-    - ./deploy_packages.sh rockylinux 8
-  needs:
-    - rocky8-package
-    - rocky8-test
-
 rocky9-deploy:
   extends: .deploy
   script:
@@ -21,14 +13,6 @@ rocky10-deploy:
   needs:
     - rocky10-package
     - rocky10-test
-
-debian12-deploy:
-  extends: .deploy
-  script:
-    - ./deploy_packages.sh debian bookworm
-  needs:
-    - debian12-package
-    - debian12-test
 
 debian13-deploy:
   extends: .deploy

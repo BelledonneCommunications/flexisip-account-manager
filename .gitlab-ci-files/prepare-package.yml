@@ -1,7 +1,7 @@
 prepare-package:
   tags: ["docker-fam"]
   stage: prepare-package
-  image: gitlab.linphone.org:4567/bc/public/docker/debian12-php:$DEBIAN_12_IMAGE_VERSION
+  image: gitlab.linphone.org:4567/bc/public/docker/debian13-php:$DEBIAN_13_IMAGE_VERSION
   script:
     - make prepare-common
   artifacts:

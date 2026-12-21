@@ -59,7 +59,7 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### brick/math (Version 0.14.8 | 6342235)
+### brick/math (Version 1.0.0 | 2effe05)
 Arbitrary-precision arithmetic library
 Homepage: Not configured.
 Licenses Used: MIT
@@ -112,7 +112,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-### codercat/jwk-to-pem (Version 1.1 | 4b3cdcf)
+### codercat/jwk-to-pem (Version 2.0.0 | b4f01e9)
 Convert JWK to PEM format.
 Homepage: Not configured.
 Licenses Used: MIT
@@ -950,7 +950,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### guzzlehttp/guzzle (Version 7.19.0 | 03a172f)
+### guzzlehttp/guzzle (Version 7.19.1 | b638613)
 Guzzle is a PHP HTTP client library
 Homepage: Not configured.
 Licenses Used: MIT
@@ -1045,7 +1045,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### guzzlehttp/uri-template (Version v1.0.11 | d0058dc)
+### guzzlehttp/uri-template (Version v2.0.1 | 7a466ad)
 A polyfill class for uri_template of PHP
 Homepage: Not configured.
 Licenses Used: MIT
@@ -1116,7 +1116,7 @@ SOFTWARE.
 
 
 
-### laravel/framework (Version v12.77.0 | 13b9433)
+### laravel/framework (Version v13.48.0 | f0d2a18)
 The Laravel Framework.
 Homepage: https://laravel.com
 Licenses Used: MIT
@@ -1197,7 +1197,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### laravel/socialite (Version v5.30.0 | caf714f)
+### laravel/socialite (Version v5.33.0 | 8032bb1)
 Laravel wrapper around OAuth 1 & OAuth 2 libraries.
 Homepage: https://laravel.com
 Licenses Used: MIT
@@ -1251,7 +1251,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### lcobucci/clock (Version 3.3.1 | db3713a)
+### lcobucci/clock (Version 3.5.0 | a3139d9)
 Yet another clock abstraction
 Homepage: Not configured.
 Licenses Used: MIT
@@ -1311,7 +1311,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### league/commonmark (Version 2.10.13 | 3c3d4c5)
+### league/commonmark (Version 2.10.15 | 6834fd5)
 Highly-extensible PHP Markdown parser which fully supports the CommonMark spec and GitHub-Flavored Markdown (GFM)
 Homepage: https://commonmark.thephpleague.com
 Licenses Used: BSD-3-Clause
@@ -1587,7 +1587,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-### matomo/device-detector (Version 6.5.2 | e83ce7a)
+### matomo/device-detector (Version 6.6.0 | 7c5be33)
 The Universal Device Detection library, that parses User Agents and detects devices (desktop, tablet, mobile, tv, cars, console, etc.), clients (browsers, media players, mobile apps, feed readers, libraries, etc), operating systems, devices, brands and models.
 Homepage: https://matomo.org
 Licenses Used: LGPL-3.0-or-later
@@ -1816,32 +1816,6 @@ Homepage: https://github.com/mustangostang/spyc/
 Licenses Used: MIT
 Full license text not found in dependency source.
 
-### myclabs/deep-copy (Version 1.14.0 | 8680aa2)
-Create deep copies (clones) of your objects
-Homepage: Not configured.
-Licenses Used: MIT
-The MIT License (MIT)
-
-Copyright (c) 2013 My C-Sense
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-
 ### namoshek/laravel-redis-sentinel (Version v1.3.0 | da0db8c)
 An extension of Laravels Redis driver which supports connecting to a Redis master through Redis Sentinel.
 Homepage: https://github.com/Namoshek/laravel-redis-sentinel
@@ -1869,7 +1843,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### nesbot/carbon (Version 3.15.2 | 43b1607)
+### nesbot/carbon (Version 3.16.0 | 17cc63d)
 An API extension for DateTime that supports 281 different languages.
 Homepage: https://carbonphp.github.io/carbon/
 Licenses Used: MIT
@@ -2153,34 +2127,6 @@ This library was based on the work of Steve "Sc00bz" Thomas.
 The MIT License (MIT)
 
 Copyright (c) 2014 Steve Thomas
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-
-
-### paragonie/random_compat (Version v9.99.100 | 996434e)
-PHP 5.x polyfill for random_bytes() and random_int() from PHP 7
-Homepage: Not configured.
-Licenses Used: MIT
-The MIT License (MIT)
-
-Copyright (c) 2015 Paragon Initiative Enterprises
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -2507,9 +2453,9 @@ Licenses Used: Apache-2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 
-### phpseclib/phpseclib (Version 3.0.59 | 527959f)
+### phpseclib/phpseclib (Version 4.0.5 | 1b897b6)
 PHP Secure Communications Library - Pure-PHP implementations of RSA, AES, SSH2, SFTP, X.509 etc.
-Homepage: http://phpseclib.sourceforge.net
+Homepage: https://phpseclib.com/
 Licenses Used: MIT
 Copyright (c) 2011-2026 TerraFrost and other contributors
 
@@ -2532,13 +2478,13 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-### phpunit/php-code-coverage (Version 11.0.12 | 2c1ed04)
+### phpunit/php-code-coverage (Version 12.5.10 | 4eb46f0)
 Library that provides collection, processing, and rendering functionality for PHP code coverage information.
 Homepage: https://github.com/sebastianbergmann/php-code-coverage
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2009-2025, Sebastian Bergmann
+Copyright (c) 2009-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -2567,13 +2513,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### phpunit/php-file-iterator (Version 5.1.1 | 2f3a648)
+### phpunit/php-file-iterator (Version 6.0.2 | a248d16)
 FilterIterator implementation that filters files based on a list of suffixes.
 Homepage: https://github.com/sebastianbergmann/php-file-iterator/
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2009-2025, Sebastian Bergmann
+Copyright (c) 2009-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -2602,13 +2548,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### phpunit/php-invoker (Version 5.0.1 | c1ca381)
+### phpunit/php-invoker (Version 6.0.0 | 12b54e6)
 Invoke callables with a timeout
 Homepage: https://github.com/sebastianbergmann/php-invoker/
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2011-2024, Sebastian Bergmann
+Copyright (c) 2011-2025, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -2637,13 +2583,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### phpunit/php-text-template (Version 4.0.1 | 3e0404d)
+### phpunit/php-text-template (Version 5.0.1 | babab73)
 Simple template engine.
 Homepage: https://github.com/sebastianbergmann/php-text-template/
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2009-2024, Sebastian Bergmann
+Copyright (c) 2009-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -2672,13 +2618,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### phpunit/php-timer (Version 7.0.1 | 3b415de)
+### phpunit/php-timer (Version 8.0.0 | f258ce3)
 Utility class for timing
 Homepage: https://github.com/sebastianbergmann/php-timer/
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2010-2024, Sebastian Bergmann
+Copyright (c) 2010-2025, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -2707,7 +2653,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### phpunit/phpunit (Version 11.5.58 | c14b314)
+### phpunit/phpunit (Version 12.5.50 | f8fe976)
 The PHP Unit Testing framework.
 Homepage: https://phpunit.de/
 Licenses Used: BSD-3-Clause
@@ -3451,13 +3397,13 @@ SOFTWARE.
 
 
 
-### sebastian/cli-parser (Version 3.0.2 | 15c5dd4)
+### sebastian/cli-parser (Version 4.2.1 | 7d05781)
 Library for parsing CLI options
 Homepage: https://github.com/sebastianbergmann/cli-parser
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2020-2024, Sebastian Bergmann
+Copyright (c) 2020-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3486,83 +3432,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/code-unit (Version 3.0.3 | 54391c6)
-Collection of value objects that represent the PHP code units
-Homepage: https://github.com/sebastianbergmann/code-unit
-Licenses Used: BSD-3-Clause
-BSD 3-Clause License
-
-Copyright (c) 2020-2025, Sebastian Bergmann
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-1. Redistributions of source code must retain the above copyright notice, this
-   list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright notice,
-   this list of conditions and the following disclaimer in the documentation
-   and/or other materials provided with the distribution.
-
-3. Neither the name of the copyright holder nor the names of its
-   contributors may be used to endorse or promote products derived from
-   this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-
-### sebastian/code-unit-reverse-lookup (Version 4.0.1 | 183a9b2)
-Looks up which function or method a line of code belongs to
-Homepage: https://github.com/sebastianbergmann/code-unit-reverse-lookup/
-Licenses Used: BSD-3-Clause
-BSD 3-Clause License
-
-Copyright (c) 2016-2024, Sebastian Bergmann
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-1. Redistributions of source code must retain the above copyright notice, this
-   list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright notice,
-   this list of conditions and the following disclaimer in the documentation
-   and/or other materials provided with the distribution.
-
-3. Neither the name of the copyright holder nor the names of its
-   contributors may be used to endorse or promote products derived from
-   this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-
-### sebastian/comparator (Version 6.3.3 | 2c95e1e)
+### sebastian/comparator (Version 7.1.9 | a5d4226)
 Provides the functionality to compare PHP values for equality
 Homepage: https://github.com/sebastianbergmann/comparator
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2002-2025, Sebastian Bergmann
+Copyright (c) 2002-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3591,13 +3467,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/complexity (Version 4.0.1 | ee41d38)
+### sebastian/complexity (Version 5.0.1 | f742e95)
 Library for calculating the complexity of PHP code units
 Homepage: https://github.com/sebastianbergmann/complexity
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2020-2024, Sebastian Bergmann
+Copyright (c) 2020-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3626,13 +3502,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/diff (Version 6.0.2 | b4ccd85)
+### sebastian/diff (Version 7.0.2 | 2897a16)
 Diff implementation
 Homepage: https://github.com/sebastianbergmann/diff
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2002-2024, Sebastian Bergmann
+Copyright (c) 2002-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3661,13 +3537,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/environment (Version 7.2.1 | a5c7503)
+### sebastian/environment (Version 8.1.2 | 9d32c68)
 Provides functionality to handle HHVM/PHP environments
 Homepage: https://github.com/sebastianbergmann/environment
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2014-2025, Sebastian Bergmann
+Copyright (c) 2014-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3696,13 +3572,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/exporter (Version 6.3.2 | 70a2987)
+### sebastian/exporter (Version 7.0.3 | c5e21b5)
 Provides the functionality to export PHP variables for visualization
 Homepage: https://www.github.com/sebastianbergmann/exporter
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2002-2025, Sebastian Bergmann
+Copyright (c) 2002-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3731,13 +3607,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/global-state (Version 7.0.2 | 3be3315)
+### sebastian/global-state (Version 8.0.3 | b164d32)
 Snapshotting of global state
 Homepage: https://www.github.com/sebastianbergmann/global-state
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2001-2024, Sebastian Bergmann
+Copyright (c) 2001-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3766,13 +3642,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/lines-of-code (Version 3.0.1 | d36ad0d)
+### sebastian/lines-of-code (Version 4.0.1 | d543b8e)
 Library for counting the lines of code in PHP source code
 Homepage: https://github.com/sebastianbergmann/lines-of-code
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2020-2024, Sebastian Bergmann
+Copyright (c) 2020-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3801,13 +3677,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/object-enumerator (Version 6.0.1 | f5b498e)
+### sebastian/object-enumerator (Version 7.0.0 | 1effe8e)
 Traverses array structures and object graphs to enumerate all referenced objects
 Homepage: https://github.com/sebastianbergmann/object-enumerator/
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2016-2024, Sebastian Bergmann
+Copyright (c) 2016-2025, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3836,13 +3712,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/object-reflector (Version 4.0.1 | 6e1a43b)
+### sebastian/object-reflector (Version 5.0.0 | 4bfa827)
 Allows reflection of object attributes, including inherited and non-public ones
 Homepage: https://github.com/sebastianbergmann/object-reflector/
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2017-2024, Sebastian Bergmann
+Copyright (c) 2017-2025, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3871,7 +3747,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/recursion-context (Version 6.0.3 | f6458ab)
+### sebastian/recursion-context (Version 7.0.1 | 0b01998)
 Provides functionality to recursively process PHP variables
 Homepage: https://github.com/sebastianbergmann/recursion-context
 Licenses Used: BSD-3-Clause
@@ -3906,13 +3782,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/type (Version 5.1.3 | f77d2d4)
+### sebastian/type (Version 6.0.4 | 82ff822)
 Collection of value objects that represent the types of the PHP type system
 Homepage: https://github.com/sebastianbergmann/type
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2019-2025, Sebastian Bergmann
+Copyright (c) 2019-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3941,13 +3817,13 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### sebastian/version (Version 5.0.2 | c687e33)
+### sebastian/version (Version 6.0.2 | a8b6643)
 Library that helps with managing the version number of Git-hosted PHP projects
 Homepage: https://github.com/sebastianbergmann/version
 Licenses Used: BSD-3-Clause
 BSD 3-Clause License
 
-Copyright (c) 2013-2024, Sebastian Bergmann
+Copyright (c) 2013-2026, Sebastian Bergmann
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -3976,7 +3852,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-### socialiteproviders/manager (Version 4.9.2 | 35372dc)
+### socialiteproviders/manager (Version 4.10.0 | 65ad770)
 Easily add new or override built-in providers in Laravel Socialite.
 Homepage: https://socialiteproviders.com
 Licenses Used: MIT
@@ -4010,13 +3886,13 @@ Homepage: Not configured.
 Licenses Used: MIT
 Full license text not found in dependency source.
 
-### staabm/side-effects-detector (Version 1.0.5 | d833421)
+### staabm/side-effects-detector (Version 1.0.6 | 8436dff)
 A static analysis tool to detect side effects in PHP code
 Homepage: Not configured.
 Licenses Used: MIT
 MIT License
 
-Copyright (c) 2021 Markus Staab
+Copyright (c) 2024 Markus Staab
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -4487,6 +4363,31 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
+### symfony/polyfill-php82 (Version v1.43.0 | 843bbe8)
+Symfony polyfill backporting some PHP 8.2+ features to lower PHP versions
+Homepage: https://symfony.com
+Licenses Used: MIT
+Copyright (c) 2022-present Fabien Potencier
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished
+to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
 ### symfony/polyfill-php83 (Version v1.44.1 | 8d93f65)
 Symfony polyfill backporting some PHP 8.3+ features to lower PHP versions
 Homepage: https://symfony.com
@@ -4539,6 +4440,31 @@ THE SOFTWARE.
 
 ### symfony/polyfill-php85 (Version v1.44.0 | 94c794c)
 Symfony polyfill backporting some PHP 8.5+ features to lower PHP versions
+Homepage: https://symfony.com
+Licenses Used: MIT
+Copyright (c) 2025-present Fabien Potencier
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished
+to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+### symfony/polyfill-php86 (Version v1.44.1 | f21550b)
+Symfony polyfill backporting some PHP 8.6+ features to lower PHP versions
 Homepage: https://symfony.com
 Licenses Used: MIT
 Copyright (c) 2025-present Fabien Potencier
@@ -4812,7 +4738,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-### theseer/tokenizer (Version 1.3.1 | b7489ce)
+### theseer/tokenizer (Version 2.0.1 | 7989e43)
 A small library for converting tokenized PHP source code into XML and potentially other formats
 Homepage: Not configured.
 Licenses Used: BSD-3-Clause

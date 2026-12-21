@@ -1,11 +1,3 @@
-rocky8-package:
-  needs:
-    - prepare-package
-  extends: .package
-  image: gitlab.linphone.org:4567/bc/public/docker/rocky8-php:$ROCKY_8_IMAGE_VERSION
-  script:
-    - make package-el8
-
 rocky9-package:
   needs:
     - prepare-package
@@ -21,12 +13,6 @@ rocky10-package:
   image: gitlab.linphone.org:4567/bc/public/docker/rocky10-php:$ROCKY_10_IMAGE_VERSION
   script:
     - make package-el10
-
-debian12-package:
-  needs:
-    - prepare-package
-  extends: .debian_package
-  image: gitlab.linphone.org:4567/bc/public/docker/debian12-php:$DEBIAN_12_IMAGE_VERSION
 
 debian13-package:
   needs:
