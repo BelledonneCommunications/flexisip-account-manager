@@ -78,8 +78,7 @@ class Request extends BaseRequest
                 ],
             'dtmf_protocol' => 'nullable|in:' . Account::dtmfProtocolsRule(),
             'phone' => [
-                'sometimes',
-                'required',
+                'nullable',
                 'phone',
                 new FilteredPhone,
                 Rule::unique('accounts', 'phone')->where(function ($query) use ($domain) {
